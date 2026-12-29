@@ -1,0 +1,69 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Posts | Creative Journal{% endblock %}
+
+{% block content %}
+
+<section class="posts-hero">
+
+    <span class="tag">EXPLORE OUR COLLECTION</span>
+
+    <h1>Stories That <span>Inspire</span></h1>
+
+    <p>
+        Discover creative thoughts, wonderful ideas
+        and inspiring journal entries.
+    </p>
+
+</section>
+
+<section class="posts-section">
+
+    <div class="section-heading">
+        <h2>Latest Journal Entries</h2>
+        <p>Explore our latest creative stories.</p>
+    </div>
+
+    <div class="post-grid">
+
+        {% for post in posts %}
+
+        <article class="post-card">
+
+            {% if post.image %}
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+            <div class="post-placeholder">📖</div>
+            {% endif %}
+
+            <div class="post-info">
+
+                <span class="post-category">CREATIVE JOURNAL</span>
+
+                <h2>{{ post.title }}</h2>
+
+                <p>{{ post.content|truncatewords:25 }}</p>
+
+                <span class="post-date">
+                    {{ post.created_at|date:"M d, Y" }}
+                </span>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-posts">
+            <h2>✨ Your Story Begins Here!</h2>
+            <p>No journal entries have been published yet.</p>
+            <p>Visit the Django admin panel to create your first post.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

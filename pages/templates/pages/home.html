@@ -1,0 +1,121 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Home | Creative Journal{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">✦ YOUR WORLD OF CREATIVITY</span>
+
+        <h1>
+            Write Your Story.
+            <span>Inspire The World.</span>
+        </h1>
+
+        <p>
+            Welcome to Creative Journal, a beautiful space
+            where thoughts become stories, imagination
+            becomes reality and every moment matters.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'posts:list' %}" class="primary-btn">
+                Explore Stories →
+            </a>
+
+            <a href="{% url 'pages:about' %}" class="secondary-btn">
+                Discover More
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>100+</h3>
+                <p>Creative Ideas</p>
+            </div>
+
+            <div>
+                <h3>50+</h3>
+                <p>Inspiring Stories</p>
+            </div>
+
+            <div>
+                <h3>∞</h3>
+                <p>Possibilities</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="glow-circle"></div>
+
+        <div id="journal-3d"></div>
+
+        <div class="floating-note note-one">
+            ✨ Dream Big
+        </div>
+
+        <div class="floating-note note-two">
+            💜 Create More
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="section-heading">
+        <span>WHAT WE OFFER</span>
+        <h2>Your Creative Universe</h2>
+        <p>Explore, express and experience creativity.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card purple">
+            <div class="feature-icon">📖</div>
+            <h3>Beautiful Stories</h3>
+            <p>Discover meaningful stories and creative thoughts.</p>
+        </div>
+
+        <div class="feature-card pink">
+            <div class="feature-icon">🎨</div>
+            <h3>Creative Ideas</h3>
+            <p>Explore imagination and express your originality.</p>
+        </div>
+
+        <div class="feature-card blue">
+            <div class="feature-icon">🌟</div>
+            <h3>Daily Inspiration</h3>
+            <p>Find motivation and inspiration in every moment.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="quote-section">
+    <h2>"Your imagination is the beginning of every creation."</h2>
+    <p>Keep writing. Keep dreaming. Keep creating.</p>
+</section>
+
+<section class="cta-section">
+    <h2>Ready to Explore Your Creativity?</h2>
+    <p>Start discovering wonderful stories today.</p>
+    <a href="{% url 'posts:list' %}" class="primary-btn">
+        Explore Journal →
+    </a>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'pages/animation.js' %}"></script>
+{% endblock %}
